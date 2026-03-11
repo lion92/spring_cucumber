@@ -1,15 +1,12 @@
 package com.kriss;
 
-public class UserRepository {
 
-    public String findUser(int id) {
-        // In a real application, this would query a database
-        if (id == 1) {
-            return "Alice";
-        } else if (id == 2) {
-            return "Bob";
-        } else {
-            return "Unknown User";
-        }
-    }
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+
+@Repository
+public interface UserRepository extends org.springframework.data.repository.Repository<User, Integer> {
+    Optional<User> findById(long id);
 }

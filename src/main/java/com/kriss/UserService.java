@@ -9,6 +9,8 @@ public class UserService {
     }
 
     public String getUserName(int id) {
-        return repository.findUser(id);
+        return repository.findById(id)
+                .map(User::getName)
+                .orElse("Unknown User");
     }
 }

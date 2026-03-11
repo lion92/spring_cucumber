@@ -6,6 +6,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.stubbing.OngoingStubbing;
+
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -21,10 +24,13 @@ class UserServiceTest {
     @Test
     void testGetUserName() {
 
-        Mockito.when(repository.findUser(1)).thenReturn("Alice");
+        User user = new User(1L, "Alice");
 
-        String result = service.getUserName(1);
+        Mockito.when(repository.findById(1L))
+                .thenReturn(Optional.of(user));
 
-        assertEquals("Alice", result);
+        service = new UserService(repository);
+
+        assertEquals("Alice",service.getUserName(1));
     }
 }

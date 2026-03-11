@@ -1,10 +1,17 @@
 package test.java;
+
+import com.kriss.User;
 import com.kriss.UserRepository;
 import com.kriss.UserService;
-import io.cucumber.java.en.*;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.mockito.Mockito;
+import org.mockito.stubbing.OngoingStubbing;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class UserSteps {
 
@@ -17,9 +24,11 @@ public class UserSteps {
 
         repository = Mockito.mock(UserRepository.class);
 
-        Mockito.when(repository.findUser(id)).thenReturn("Alice");
+        OngoingStubbing<Optional<User>> alice = Mockito.when(repository.findById(id));
 
         service = new UserService(repository);
+
+        alice.thenReturn(Optional.of(new User(1L, "Alice")));
     }
 
     @When("je demande son nom")
